@@ -26,7 +26,7 @@ def parse_expenses(text):
             
             # match quantity if present
             match = re.search(r"\b(\d+)\b", item)
-            qty = int(match.group(1)) if match else 1
+            qty = int(match[1]) if match else 1
             item = re.sub(r"\b\d+\b", "", item).strip()
             
             # Append to current date
@@ -156,12 +156,11 @@ if st.button("Save Excel"):
     
     if df is None:
         st.error("No data available to save.")
-    else:
-        if text_input.strip():
+    elif text_input.strip():
             data = parse_expenses(text_input)
             excel_file = generate_excel(data)
-            
-            
+        
+        
             if uploaded_file is not None:
                 # Load existing file
                 existing_wb = openpyxl.load_workbook(uploaded_file)
@@ -197,7 +196,8 @@ if st.button("Save Excel"):
                 buffer.seek(0)
 
                 # Write updated data to uploaded file
-                st.success(f"File updated with new expenses")
+                st.success("File updated with new expenses")
+                st.balloons()   # fun effect after success
                 st.download_button(
                     label="Download Updated Excel",
                     data=buffer,
@@ -215,5 +215,5 @@ if st.button("Save Excel"):
                     file_name="expenses.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 )
-        else:
-            st.error("Please paste your expense text first.")
+    else:
+        st.error("Please paste your expense text first.")
