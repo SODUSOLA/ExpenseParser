@@ -25,12 +25,14 @@ Perfect for quickly recalculating expenses, keeping daily logs, and maintaining 
 
 ---
 
+
 ## Project Structure
+```
 ExpenseParser/
 │── app.py # Main Streamlit app
 │── requirements.txt # Dependencies
 │── README.md # Documentation
-
+```
 
 
 ## **Live Demo**
